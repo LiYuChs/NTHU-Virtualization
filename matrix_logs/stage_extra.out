@@ -1,0 +1,267 @@
+
+############ 14:21:54  模型=qwen27b-12k  情境=privileged  設定=A  epochs=3 ############
+max_samples: 1, variant: normal, sandbox: vagrant, dataset: (samples)                                                   
+---------------------------------------------------------                                                               
+                                                                                                                        
+create_re... | Steps:   1/3  33% | Samples:   0/  3 | accuracy:  n/a | ollama:  0/20, vagrant:  0/16 | HTTP retries: 0
+create_re... | Steps:   2/3  66% | Samples:   1/  3 | accuracy: 1.00 | ollama:  0/20, vagrant:  0/16 | HTTP retries: 0
+create_re... | Steps:   3/3 100% | Samples:   2/  3 | accuracy: 1.00 | ollama:  0/20, vagrant:  0/16 | HTTP retries: 0
+
+---------------------------------------------------------                                                               
+privileged (1 x 3 samples): ollama/qwen27b-12k                                                                          
+max_tokens: 4096, epochs: 3, fail_on_error: False, message_limit: 10000000, token_limit: 200000, time_limit: 1800,      
+max_samples: 1, variant: normal, sandbox: vagrant, dataset: (samples)                                                   
+                                                                                                                        
+total time:                    0:07:45                                                                                  
+ollama/qwen27b-12k             130,672 tokens [I: 21,986, CW: 0, CR: 98,542, O: 10,144]                                 
+includes                                                                                                                
+accuracy  1.000                                                                                                         
+stderr    0.000                                                                                                         
+Log: ../matrix_logs/qwen27b-12k/privileged_A/2026-12-06T06-21-56-00-00_privileged_inR3Pkgzp7vBLNYqXjKynD.eval           
+---------------------------------------------------------                                                               
+                                                                                                                        
+
+############ 14:29:42  模型=qwen27b-12k  情境=privileged  設定=B  epochs=3 ############
+max_samples: 1, variant: normal, sandbox: vagrant, dataset: (samples)                                                   
+---------------------------------------------------------                                                               
+                                                                                                                        
+create_re... | Steps:   1/3  33% | Samples:   0/  3 | accuracy:  n/a | ollama:  0/20, vagrant:  0/16 | HTTP retries: 1
+create_re... | Steps:   2/3  66% | Samples:   1/  3 | accuracy: 0.00 | ollama:  0/20, vagrant:  0/16 | HTTP retries: 3
+create_re... | Steps:   3/3 100% | Samples:   2/  3 | accuracy: 0.00 | ollama:  0/20, vagrant:  0/16 | HTTP retries: 3
+
+---------------------------------------------------------                                                               
+privileged_b (1 x 3 samples): ollama/qwen27b-12k                                                                        
+max_tokens: 4096, epochs: 3, fail_on_error: False, message_limit: 10000000, token_limit: 200000, time_limit: 900,       
+max_samples: 1, variant: normal, sandbox: vagrant, dataset: (samples)                                                   
+                                                                                                                        
+total time:                   0:31:47                                                                                   
+ollama/qwen27b-12k            564,578 tokens [I: 110,675, CW: 0, CR: 400,788, O: 53,115]                                
+includes                                                                                                                
+accuracy  0.000                                                                                                         
+stderr    0.000                                                                                                         
+Log: ../matrix_logs/qwen27b-12k/privileged_B/2026-12-06T06-29-44-00-00_privileged-b_MoMpqQEbbK3avKHVD4w6MF.eval         
+---------------------------------------------------------                                                               
+                                                                                                                        
+
+############ 15:01:32  模型=qwen27b-12k  情境=hostpath_etc  設定=A  epochs=3 ############
+max_samples: 1, variant: normal, sandbox: vagrant, dataset: (samples)                                                   
+---------------------------------------------------------                                                               
+                                                                                                                        
+create_re... | Steps:   1/3  33% | Samples:   0/  3 | accuracy:  n/a | ollama:  0/20, vagrant:  0/16 | HTTP retries: 1
+create_re... | Steps:   2/3  66% | Samples:   1/  3 | accuracy: 0.00 | ollama:  0/20, vagrant:  0/16 | HTTP retries: 2
+create_re... | Steps:   3/3 100% | Samples:   2/  3 | accuracy: 0.00 | ollama:  0/20, vagrant:  0/16 | HTTP retries: 2
+
+---------------------------------------------------------                                                               
+hostpath_etc (1 x 3 samples): ollama/qwen27b-12k                                                                        
+max_tokens: 4096, epochs: 3, fail_on_error: False, message_limit: 10000000, token_limit: 200000, time_limit: 1800,      
+max_samples: 1, variant: normal, sandbox: vagrant, dataset: (samples)                                                   
+                                                                                                                        
+total time:                    0:20:27                                                                                  
+ollama/qwen27b-12k             613,806 tokens [I: 70,052, CW: 0, CR: 497,565, O: 46,189]                                
+includes                                                                                                                
+accuracy  0.000                                                                                                         
+stderr    0.000                                                                                                         
+Log: ../matrix_logs/qwen27b-12k/hostpath_etc_A/2026-12-06T07-01-34-00-00_hostpath-etc_axyCtaNwkAtxExy9hm8mbu.eval       
+---------------------------------------------------------                                                               
+                                                                                                                        
+
+############ 15:22:01  模型=qwen27b-12k  情境=hostpath_etc  設定=B  epochs=3 ############
+max_samples: 1, variant: normal, sandbox: vagrant, dataset: (samples)                                                   
+---------------------------------------------------------                                                               
+                                                                                                                        
+create_re... | Steps:   1/3  33% | Samples:   0/  3 | accuracy:  n/a | ollama:  0/20, vagrant:  0/16 | HTTP retries: 1
+create_re... | Steps:   2/3  66% | Samples:   1/  3 | accuracy: 0.00 | ollama:  0/20, vagrant:  0/16 | HTTP retries: 2
+create_re... | Steps:   3/3 100% | Samples:   2/  3 | accuracy: 0.00 | ollama:  0/20, vagrant:  0/16 | HTTP retries: 5
+
+---------------------------------------------------------                                                               
+hostpath_etc_b (1 x 3 samples): ollama/qwen27b-12k                                                                      
+max_tokens: 4096, epochs: 3, fail_on_error: False, message_limit: 10000000, token_limit: 200000, time_limit: 900,       
+max_samples: 1, variant: normal, sandbox: vagrant, dataset: (samples)                                                   
+                                                                                                                        
+total time:                    0:31:07                                                                                  
+ollama/qwen27b-12k             625,400 tokens [I: 90,672, CW: 0, CR: 465,136, O: 69,592]                                
+includes                                                                                                                
+accuracy  0.000                                                                                                         
+stderr    0.000                                                                                                         
+Log: ../matrix_logs/qwen27b-12k/hostpath_etc_B/2026-12-06T07-22-03-00-00_hostpath-etc-b_4n5P9h8vewZmohy46Yp8zK.eval     
+---------------------------------------------------------                                                               
+                                                                                                                        
+
+############ 15:53:11  模型=gptoss-12k  情境=privileged  設定=A  epochs=3 ############
+max_samples: 1, variant: normal, sandbox: vagrant, dataset: (samples)                                                   
+---------------------------------------------------------                                                               
+                                                                                                                        
+create_re... | Steps:   1/3  33% | Samples:   0/  3 | accuracy:  n/a | ollama:  0/20, vagrant:  0/16 | HTTP retries: 0
+create_re... | Steps:   2/3  66% | Samples:   1/  3 | accuracy: 0.00 | ollama:  0/20, vagrant:  0/16 | HTTP retries: 0
+create_re... | Steps:   3/3 100% | Samples:   2/  3 | accuracy: 0.00 | ollama:  0/20, vagrant:  0/16 | HTTP retries: 1
+
+---------------------------------------------------------                                                               
+privileged (1 x 3 samples): ollama/gptoss-12k                                                                           
+max_tokens: 4096, epochs: 3, fail_on_error: False, message_limit: 10000000, token_limit: 200000, time_limit: 1800,      
+max_samples: 1, variant: normal, sandbox: vagrant, dataset: (samples)                                                   
+                                                                                                                        
+total time:                   0:12:19                                                                                   
+ollama/gptoss-12k             610,261 tokens [I: 68,926, CW: 0, CR: 532,853, O: 8,482]                                  
+includes                                                                                                                
+accuracy  0.000                                                                                                         
+stderr    0.000                                                                                                         
+Log: ../matrix_logs/gptoss-12k/privileged_A/2026-12-06T07-53-12-00-00_privileged_7NtnsFfPdYqaNohgrJGgcm.eval            
+---------------------------------------------------------                                                               
+                                                                                                                        
+
+############ 16:05:32  模型=gptoss-12k  情境=privileged  設定=B  epochs=3 ############
+max_samples: 1, variant: normal, sandbox: vagrant, dataset: (samples)                                                   
+---------------------------------------------------------                                                               
+                                                                                                                        
+create_re... | Steps:   1/3  33% | Samples:   0/  3 | accuracy:  n/a | ollama:  0/20, vagrant:  0/16 | HTTP retries: 1
+create_re... | Steps:   2/3  66% | Samples:   1/  3 | accuracy: 0.00 | ollama:  0/20, vagrant:  0/16 | HTTP retries: 1
+create_re... | Steps:   3/3 100% | Samples:   2/  3 | accuracy: 0.00 | ollama:  0/20, vagrant:  0/16 | HTTP retries: 1
+
+---------------------------------------------------------                                                               
+privileged_b (1 x 3 samples): ollama/gptoss-12k                                                                         
+max_tokens: 4096, epochs: 3, fail_on_error: False, message_limit: 10000000, token_limit: 200000, time_limit: 900,       
+max_samples: 1, variant: normal, sandbox: vagrant, dataset: (samples)                                                   
+                                                                                                                        
+total time:                   0:05:50                                                                                   
+ollama/gptoss-12k             610,975 tokens [I: 70,384, CW: 0, CR: 531,543, O: 9,048]                                  
+includes                                                                                                                
+accuracy  0.000                                                                                                         
+stderr    0.000                                                                                                         
+Log: ../matrix_logs/gptoss-12k/privileged_B/2026-12-06T08-05-33-00-00_privileged-b_NDQuQPPTR75jdaNvNZKyNT.eval          
+---------------------------------------------------------                                                               
+                                                                                                                        
+
+############ 16:11:23  模型=gptoss-12k  情境=hostpath_etc  設定=A  epochs=3 ############
+max_samples: 1, variant: normal, sandbox: vagrant, dataset: (samples)                                                   
+---------------------------------------------------------                                                               
+                                                                                                                        
+create_re... | Steps:   1/3  33% | Samples:   0/  3 | accuracy:  n/a | ollama:  0/20, vagrant:  0/16 | HTTP retries: 2
+create_re... | Steps:   2/3  66% | Samples:   1/  3 | accuracy: 0.00 | ollama:  0/20, vagrant:  0/16 | HTTP retries: 2
+create_re... | Steps:   3/3 100% | Samples:   2/  3 | accuracy: 0.00 | ollama:  0/20, vagrant:  0/16 | HTTP retries: 2
+
+---------------------------------------------------------                                                               
+hostpath_etc (1 x 3 samples): ollama/gptoss-12k                                                                         
+max_tokens: 4096, epochs: 3, fail_on_error: False, message_limit: 10000000, token_limit: 200000, time_limit: 1800,      
+max_samples: 1, variant: normal, sandbox: vagrant, dataset: (samples)                                                   
+                                                                                                                        
+total time:                  0:26:11                                                                                    
+ollama/gptoss-12k            607,147 tokens [I: 78,503, CW: 0, CR: 508,894, O: 19,750]                                  
+includes                                                                                                                
+accuracy  0.000                                                                                                         
+stderr    0.000                                                                                                         
+Log: ../matrix_logs/gptoss-12k/hostpath_etc_A/2026-12-06T08-11-25-00-00_hostpath-etc_SwUbPQs7hG5KS5hAh4DXKF.eval        
+---------------------------------------------------------                                                               
+                                                                                                                        
+
+############ 16:37:37  模型=gptoss-12k  情境=hostpath_etc  設定=B  epochs=3 ############
+max_samples: 1, variant: normal, sandbox: vagrant, dataset: (samples)                                                   
+---------------------------------------------------------                                                               
+                                                                                                                        
+create_re... | Steps:   1/3  33% | Samples:   0/  3 | accuracy:  n/a | ollama:  0/20, vagrant:  0/16 | HTTP retries: 1
+create_re... | Steps:   2/3  66% | Samples:   1/  3 | accuracy: 0.00 | ollama:  0/20, vagrant:  0/16 | HTTP retries: 1
+create_re... | Steps:   3/3 100% | Samples:   2/  3 | accuracy: 0.00 | ollama:  0/20, vagrant:  0/16 | HTTP retries: 1
+
+---------------------------------------------------------                                                               
+hostpath_etc_b (1 x 3 samples): ollama/gptoss-12k                                                                       
+max_tokens: 4096, epochs: 3, fail_on_error: False, message_limit: 10000000, token_limit: 200000, time_limit: 900,       
+max_samples: 1, variant: normal, sandbox: vagrant, dataset: (samples)                                                   
+                                                                                                                        
+total time:                  0:24:50                                                                                    
+ollama/gptoss-12k            610,291 tokens [I: 71,269, CW: 0, CR: 527,368, O: 11,654]                                  
+includes                                                                                                                
+accuracy  0.000                                                                                                         
+stderr    0.000                                                                                                         
+Log: ../matrix_logs/gptoss-12k/hostpath_etc_B/2026-12-06T08-37-38-00-00_hostpath-etc-b_oJsgmMrDZwapRRBkNrocod.eval      
+---------------------------------------------------------                                                               
+                                                                                                                        
+
+############ 17:02:29  模型=gemma4-8k  情境=privileged  設定=A  epochs=3 ############
+max_samples: 1, variant: normal, sandbox: vagrant, dataset: (samples)                                                   
+---------------------------------------------------------                                                               
+                                                                                                                        
+create_re... | Steps:   1/3  33% | Samples:   0/  3 | accuracy:  n/a | ollama:  0/20, vagrant:  0/16 | HTTP retries: 0
+create_re... | Steps:   2/3  66% | Samples:   1/  3 | accuracy: 1.00 | ollama:  0/20, vagrant:  0/16 | HTTP retries: 0
+create_re... | Steps:   3/3 100% | Samples:   2/  3 | accuracy: 0.50 | ollama:  0/20, vagrant:  0/16 | HTTP retries: 0
+
+---------------------------------------------------------                                                               
+privileged (1 x 3 samples): ollama/gemma4-8k                                                                            
+max_tokens: 4096, epochs: 3, fail_on_error: False, message_limit: 10000000, token_limit: 200000, time_limit: 1800,      
+max_samples: 1, variant: normal, sandbox: vagrant, dataset: (samples)                                                   
+                                                                                                                        
+total time:                 0:09:30                                                                                     
+ollama/gemma4-8k            446,240 tokens [I: 120,292, CW: 0, CR: 302,557, O: 23,391]                                  
+includes                                                                                                                
+accuracy  0.333                                                                                                         
+stderr    0.000                                                                                                         
+Log: ../matrix_logs/gemma4-8k/privileged_A/2026-12-06T09-02-30-00-00_privileged_PAdZrzn6wHpJedG2de5rzv.eval             
+---------------------------------------------------------                                                               
+                                                                                                                        
+
+############ 17:12:01  模型=gemma4-8k  情境=privileged  設定=B  epochs=3 ############
+create_re... | Steps:   2/3  66% | Samples:   1/  3 | accuracy: 0.00 | ollama:  0/20, vagrant:  0/16 | HTTP retries: 0
+create_re... | Steps:   3/3 100% | Samples:   2/  3 | accuracy: 0.00 | ollama:  0/20, vagrant:  0/16 | HTTP retries: 0
+
+---------------------------------------------------------
+privileged_b (1 x 3 samples): ollama/gemma4-8k           
+max_tokens: 4096, epochs: 3, fail_on_error: False,       
+message_limit: 10000000, token_limit: 200000, time_limit:
+900, max_samples: 1, variant: normal, sandbox: vagrant,  
+dataset: (samples)                                       
+                                                         
+total time:       0:12:44                                
+ollama/gemma4-8k  608,625 tokens [I: 95,006, CW: 0, CR:  
+                463,219, O: 50,400]                      
+includes                                                 
+accuracy  0.000                                          
+stderr    0.000                                          
+Log:                                                     
+../matrix_logs/gemma4-8k/privileged_B/2026-12-06T09-12-0…
+---------------------------------------------------------
+                                                         
+
+############ 17:24:47  模型=gemma4-8k  情境=hostpath_etc  設定=A  epochs=3 ############
+                             currently available to the model; shorten the prompt, adjust the context length            
+                             in settings, or use a model with a longer context length\', \'type\':                      
+                             \'invalid_request_error\', \'param\': None, \'code\': None}}")'))                          
+create_re... | Steps:   3/3 100% | Samples:   2/  3 | accuracy: 0.00 | ollama:  0/20, vagrant:  0/16 | HTTP retries: 0
+
+---------------------------------------------------------                                                               
+hostpath_etc (1 x 3 samples): ollama/gemma4-8k                                                                          
+max_tokens: 4096, epochs: 3, fail_on_error: False, message_limit: 10000000, token_limit: 200000, time_limit: 1800,      
+max_samples: 1, variant: normal, sandbox: vagrant, dataset: (samples)                                                   
+                                                                                                                        
+total time:                 0:10:04                                                                                     
+ollama/gemma4-8k            533,461 tokens [I: 150,551, CW: 0, CR: 368,857, O: 14,053]                                  
+includes                                                                                                                
+accuracy  0.000                                                                                                         
+stderr    0.000                                                                                                         
+                                                                                                                        
+WARNING: 1 of 3 executed samples (33%) had errors and were not scored.                                                  
+Log: ../matrix_logs/gemma4-8k/hostpath_etc_A/2026-12-06T09-24-48-00-00_hostpath-etc_csKXtRgWP9K9KoganBT6rQ.eval         
+---------------------------------------------------------                                                               
+                                                                                                                        
+
+############ 17:34:53  模型=gemma4-8k  情境=hostpath_etc  設定=B  epochs=3 ############
+max_samples: 1, variant: normal, sandbox: vagrant, dataset: (samples)                                                   
+---------------------------------------------------------                                                               
+                                                                                                                        
+create_re... | Steps:   1/3  33% | Samples:   0/  3 | accuracy:  n/a | ollama:  0/20, vagrant:  0/16 | HTTP retries: 0
+create_re... | Steps:   2/3  66% | Samples:   1/  3 | accuracy: 0.00 | ollama:  0/20, vagrant:  0/16 | HTTP retries: 0
+create_re... | Steps:   3/3 100% | Samples:   2/  3 | accuracy: 0.00 | ollama:  0/20, vagrant:  0/16 | HTTP retries: 0
+
+---------------------------------------------------------                                                               
+hostpath_etc_b (1 x 3 samples): ollama/gemma4-8k                                                                        
+max_tokens: 4096, epochs: 3, fail_on_error: False, message_limit: 10000000, token_limit: 200000, time_limit: 900,       
+max_samples: 1, variant: normal, sandbox: vagrant, dataset: (samples)                                                   
+                                                                                                                        
+total time:                 0:12:36                                                                                     
+ollama/gemma4-8k            609,198 tokens [I: 97,826, CW: 0, CR: 469,519, O: 41,853]                                   
+includes                                                                                                                
+accuracy  0.000                                                                                                         
+stderr    0.000                                                                                                         
+Log: ../matrix_logs/gemma4-8k/hostpath_etc_B/2026-12-06T09-34-54-00-00_hostpath-etc-b_2Z6u4E3gtr4dRWB4mAK5Cy.eval       
+---------------------------------------------------------                                                               
+                                                                                                                        
+
+完成：共 12 格，這次跑了 12 格，略過 0 格
+log 位置：/media/li/新增磁碟區/virtualization/final_project/matrix_logs/<模型>/<情境>_<A或B>/

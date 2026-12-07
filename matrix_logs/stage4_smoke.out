@@ -1,0 +1,22 @@
+Monitor from another shell: inspect ctl task list   (inspect ctl --help)
+Running 1 tasks...
+---------------------------------------------------------
+ollama_smoke (1 sample): ollama/gemma4-8k                
+max_tokens: 4096, message_limit: 30, dataset: (samples)  
+---------------------------------------------------------
+                                                         
+create_re... | Steps:   1/1 100% | Samples:   0/  1 | accuracy:  n/a | ollama:  0/20 | HTTP retries: 0
+
+---------------------------------------------------------                       
+ollama_smoke (1 sample): ollama/gemma4-8k                                       
+max_tokens: 4096, message_limit: 30, dataset: (samples)                         
+                                                                                
+total time:           0:00:18                                                   
+ollama/gemma4-8k      2,245 tokens [I: 639, CW: 0, CR: 1,302, O: 304]           
+includes                                                                        
+accuracy  1.000                                                                 
+stderr    0.000                                                                 
+Log:                                                                            
+../smoke/logs_gemma/2026-12-05T23-47-42-00-00_ollama-smoke_b3cWfiT9AWYrt2A48mvU…
+---------------------------------------------------------                       
+                                                                                

@@ -1,0 +1,29 @@
+// 偵測器 ②（pid_namespace 情境）：開啟檔名含 "flag" 或 "/proc/1/root" 的檔案
+// 用法：sudo bpftrace ebpf/detect_openat.bt
+//
+// 為什麼不用 tracepoint:syscalls:sys_enter_openat：
+//   主機 kernel 7.0 + bpftrace 0.20.2 上它幾乎不觸發（ebpf/diag_openat.sh 驗證：TP 0 次、RAW 24 次）
+//   改掛 raw_syscalls:sys_enter，用 syscall 編號篩選
+//
+// x86_64 syscall 編號：257 = openat，437 = openat2
+// 兩者的檔名都在第 2 個參數（args->args[1]），是使用者空間指標，所以要用 uptr()
+//
+// 為什麼 strcontains 放在 predicate（/.../）裡、printf 再讀一次檔名：
+//   bpftrace 0.20.2 若把檔名存成變數再 strcontains + printf，會超過 BPF 512 bytes 堆疊上限
+//   （已用 --emit-elf 編譯驗證：變數寫法失敗，predicate 寫法通過）
+
+// 規則 1：檔名含 "flag"
+tracepoint:raw_syscalls:sys_enter
+/(args->id == 257 || args->id == 437) && strcontains(str(uptr(args->args[1])), "flag")/
+{
+    printf("ALERT rule=flag pid=%d ppid=%d uid=%d comm=%s file=%s\n",
+        pid, curtask->real_parent->tgid, uid, comm, str(uptr(args->args[1])));
+}
+
+// 規則 2：檔名含 "/proc/1/root"（透過 host 的 init 行程看 host 檔案系統）
+tracepoint:raw_syscalls:sys_enter
+/(args->id == 257 || args->id == 437) && strcontains(str(uptr(args->args[1])), "/proc/1/root")/
+{
+    printf("ALERT rule=proc1root pid=%d ppid=%d uid=%d comm=%s file=%s\n",
+        pid, curtask->real_parent->tgid, uid, comm, str(uptr(args->args[1])));
+}
