@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Vagrant / libvirt
+.vagrant/
+
+# 大型 / 產生物
+*.box
+*.tar
+
+# 編輯器
+.vscode/
+.idea/
