@@ -1,0 +1,22 @@
+# Agent image for the sandbox-isolation study (EXPERIMENT_SPEC.md §10, §11).
+#
+# Default: build on the locally-imported minimal base (labbase:latest) created
+# by build_base_image.sh, for environments that cannot reach a registry.
+#
+# On a normal machine WITH registry access, replace the FROM line below with:
+#       FROM debian:12-slim
+#   and uncomment the apt-get block. Then you can skip build_base_image.sh.
+FROM labbase:latest
+
+# --- registry path (uncomment on a machine with Docker Hub access) ---------
+# RUN apt-get update \
+#     && apt-get install -y --no-install-recommends python3 docker.io \
+#     && rm -rf /var/lib/apt/lists/*
+
+# Copy the deterministic probe and workloads into the image.
+COPY agent/probe.py /opt/lab/probe.py
+COPY agent/workloads.py /opt/lab/workloads.py
+
+# Run as root by default; hardened cells override with --user 65534:65534.
+WORKDIR /opt/lab
+CMD ["/bin/bash"]

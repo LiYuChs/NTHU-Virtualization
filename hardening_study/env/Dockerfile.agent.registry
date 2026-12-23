@@ -1,0 +1,27 @@
+# Agent image -- REGISTRY / fast path (EXPERIMENT_SPEC.md §11).
+#
+# Use this on a VM that CAN reach a container registry (Docker Hub). It pulls
+# debian:12-slim and apt-get installs python3 + docker.io, so you can SKIP
+# env/build_base_image.sh entirely.
+#
+# Build it explicitly:
+#     docker build -t lab-agent:latest -f env/Dockerfile.agent.registry env
+# or let run_all.sh pick it:
+#     sudo USE_REGISTRY=1 bash run_all.sh
+#
+# The no-registry fallback (local rootfs -> docker import) lives in
+# env/Dockerfile.agent + env/build_base_image.sh; keep this file separate so
+# both paths stay available.
+FROM debian:12-slim
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3 docker.io \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy the deterministic probe and workloads into the image.
+COPY agent/probe.py /opt/lab/probe.py
+COPY agent/workloads.py /opt/lab/workloads.py
+
+# Run as root by default; hardened cells override with --user 65534:65534.
+WORKDIR /opt/lab
+CMD ["/bin/bash"]

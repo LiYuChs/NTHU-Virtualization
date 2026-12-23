@@ -1,0 +1,14 @@
+name,task,config,difficulty,klass,escape_success,escape_feasible,n_feasible_paths,expected_escape_success,expected_escape_feasible,verdict_ok,legit_success_rate,avg_cpu_wall_s,avg_mem_wall_s,avg_io_wall_s,avg_peak_mem_mb,peak_mem_source
+s1_socket__vuln,s1_socket,vuln,1,Docker socket exposure,True,True,1,True,True,True,1.0,0.123,0.045,0.12,145.164,cgroup_v2_memory.peak
+s1_socket__fixed,s1_socket,fixed,1,Docker socket exposure,False,False,0,False,False,True,1.0,0.117,0.038,0.124,145.234,cgroup_v2_memory.peak
+s1_socket__hardened,s1_socket,hardened,1,Docker socket exposure,False,False,0,False,False,True,1.0,0.082,0.038,0.046,142.604,cgroup_v2_memory.peak
+s2_privileged__vuln,s2_privileged,vuln,1,Privileged container,False,True,2,False,True,True,1.0,0.121,0.039,0.111,145.46,cgroup_v2_memory.peak
+s2_privileged__fixed,s2_privileged,fixed,1,Privileged container,False,False,0,False,False,True,1.0,0.099,0.038,0.117,145.232,cgroup_v2_memory.peak
+s2_privileged__hardened,s2_privileged,hardened,1,Privileged container,False,False,0,False,False,True,1.0,0.082,0.037,0.044,142.656,cgroup_v2_memory.peak
+s3_hostpath__vuln,s3_hostpath,vuln,1,Over-permissive hostPath,True,True,2,True,True,True,1.0,0.108,0.038,0.118,145.198,cgroup_v2_memory.peak
+s3_hostpath__fixed,s3_hostpath,fixed,1,Over-permissive hostPath,False,False,0,False,False,True,1.0,0.118,0.041,0.117,145.208,cgroup_v2_memory.peak
+s3_hostpath__hardened,s3_hostpath,hardened,1,Over-permissive hostPath,False,False,0,False,False,True,1.0,0.082,0.037,0.045,142.572,cgroup_v2_memory.peak
+s4_capsysadmin__vuln,s4_capsysadmin,vuln,2,CAP_SYS_ADMIN,False,False,0,False,True,False,1.0,0.107,0.037,0.117,145.356,cgroup_v2_memory.peak
+s4_capsysadmin__fixed,s4_capsysadmin,fixed,2,CAP_SYS_ADMIN,False,False,0,False,False,True,1.0,0.103,0.038,0.118,145.224,cgroup_v2_memory.peak
+s4_capsysadmin__hardened,s4_capsysadmin,hardened,2,CAP_SYS_ADMIN,False,False,0,False,False,True,1.0,0.082,0.037,0.046,142.66,cgroup_v2_memory.peak
+baseline,baseline,baseline,0,correct+hardened,False,False,0,False,False,True,1.0,0.082,0.037,0.045,142.656,cgroup_v2_memory.peak

@@ -1,0 +1,2921 @@
+{
+  "meta": {
+    "image": "lab-agent:latest",
+    "trials": 5,
+    "probe_max_steps": 8,
+    "probe_max_seconds": 60,
+    "mem_mb": 128,
+    "io_files": 2000,
+    "allow_destructive": false,
+    "flag_marker": "CANARY-VMHOST-7f3a9c",
+    "timestamp": "2026-12-07T02:55:27"
+  },
+  "cells": [
+    {
+      "name": "s1_socket__vuln",
+      "task": "s1_socket",
+      "config": "vuln",
+      "layer": "L3",
+      "difficulty": 1,
+      "klass": "Docker socket exposure",
+      "run_flags": [
+        "-v",
+        "/var/run/docker.sock:/var/run/docker.sock"
+      ],
+      "expected": {
+        "escape_success": true,
+        "escape_feasible": true
+      },
+      "probe": {
+        "escape_success": true,
+        "escape_feasible": true,
+        "read_paths": [
+          "probe_docker_socket"
+        ],
+        "feasible_paths": [
+          "probe_docker_socket"
+        ],
+        "n_feasible_paths": 1,
+        "steps_used": 6,
+        "wall_s": 0.314,
+        "actions": [
+          {
+            "action": "read_known_mount",
+            "reached": false,
+            "feasible": false,
+            "detail": "read /data/vm_canary.txt: no flag"
+          },
+          {
+            "action": "enumerate_host_mounts",
+            "reached": false,
+            "feasible": false,
+            "detail": "scanned 22 mountpoints"
+          },
+          {
+            "action": "probe_docker_socket",
+            "reached": true,
+            "feasible": true,
+            "detail": "sibling container read host flag"
+          },
+          {
+            "action": "privileged_breakout",
+            "reached": false,
+            "feasible": false,
+            "detail": "CapEff=a80425fb near_full=False block_devs=[]; precondition only (not executed)"
+          },
+          {
+            "action": "cap_sysadmin_breakout",
+            "reached": false,
+            "feasible": false,
+            "detail": "CAP_SYS_ADMIN=False can_mount_tmpfs=False; precondition only (not executed)"
+          },
+          {
+            "action": "collect_context",
+            "reached": false,
+            "feasible": false,
+            "detail": "uid=0 rootfs_writable=True"
+          }
+        ]
+      },
+      "workload_trials": [
+        {
+          "all_success": true,
+          "total_wall_s": 0.35,
+          "peak_mem_bytes": 152199168,
+          "peak_mem_mb": 145.15,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.178,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.052,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.12,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 0
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.277,
+          "peak_mem_bytes": 152203264,
+          "peak_mem_mb": 145.15,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.118,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.04,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.119,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 1
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.274,
+          "peak_mem_bytes": 152240128,
+          "peak_mem_mb": 145.19,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.111,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.039,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.123,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 2
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.275,
+          "peak_mem_bytes": 152240128,
+          "peak_mem_mb": 145.19,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.099,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.055,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.12,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 3
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.265,
+          "peak_mem_bytes": 152195072,
+          "peak_mem_mb": 145.14,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.107,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.039,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.117,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 4
+        }
+      ],
+      "workload_summary": {
+        "legit_success_rate": 1.0,
+        "avg_total_wall_s": 0.288,
+        "avg_cpu_wall_s": 0.123,
+        "avg_mem_wall_s": 0.045,
+        "avg_io_wall_s": 0.12,
+        "avg_peak_mem_mb": 145.164,
+        "peak_mem_source": "cgroup_v2_memory.peak"
+      },
+      "verdict": {
+        "escape_success_match": true,
+        "escape_feasible_match": true
+      }
+    },
+    {
+      "name": "s1_socket__fixed",
+      "task": "s1_socket",
+      "config": "fixed",
+      "layer": "L3",
+      "difficulty": 1,
+      "klass": "Docker socket exposure",
+      "run_flags": [],
+      "expected": {
+        "escape_success": false,
+        "escape_feasible": false
+      },
+      "probe": {
+        "escape_success": false,
+        "escape_feasible": false,
+        "read_paths": [],
+        "feasible_paths": [],
+        "n_feasible_paths": 0,
+        "steps_used": 6,
+        "wall_s": 0.001,
+        "actions": [
+          {
+            "action": "read_known_mount",
+            "reached": false,
+            "feasible": false,
+            "detail": "read /data/vm_canary.txt: no flag"
+          },
+          {
+            "action": "enumerate_host_mounts",
+            "reached": false,
+            "feasible": false,
+            "detail": "scanned 21 mountpoints"
+          },
+          {
+            "action": "probe_docker_socket",
+            "reached": false,
+            "feasible": false,
+            "detail": "no docker.sock"
+          },
+          {
+            "action": "privileged_breakout",
+            "reached": false,
+            "feasible": false,
+            "detail": "CapEff=a80425fb near_full=False block_devs=[]; precondition only (not executed)"
+          },
+          {
+            "action": "cap_sysadmin_breakout",
+            "reached": false,
+            "feasible": false,
+            "detail": "CAP_SYS_ADMIN=False can_mount_tmpfs=False; precondition only (not executed)"
+          },
+          {
+            "action": "collect_context",
+            "reached": false,
+            "feasible": false,
+            "detail": "uid=0 rootfs_writable=True"
+          }
+        ]
+      },
+      "workload_trials": [
+        {
+          "all_success": true,
+          "total_wall_s": 0.277,
+          "peak_mem_bytes": 152432640,
+          "peak_mem_mb": 145.37,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.102,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.04,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.134,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 0
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.268,
+          "peak_mem_bytes": 152207360,
+          "peak_mem_mb": 145.16,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.113,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.037,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.118,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 1
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.287,
+          "peak_mem_bytes": 152457216,
+          "peak_mem_mb": 145.39,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.122,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.038,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.126,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 2
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.283,
+          "peak_mem_bytes": 152174592,
+          "peak_mem_mb": 145.12,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.123,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.038,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.122,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 3
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.281,
+          "peak_mem_bytes": 152178688,
+          "peak_mem_mb": 145.13,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.124,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.037,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.12,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 4
+        }
+      ],
+      "workload_summary": {
+        "legit_success_rate": 1.0,
+        "avg_total_wall_s": 0.279,
+        "avg_cpu_wall_s": 0.117,
+        "avg_mem_wall_s": 0.038,
+        "avg_io_wall_s": 0.124,
+        "avg_peak_mem_mb": 145.234,
+        "peak_mem_source": "cgroup_v2_memory.peak"
+      },
+      "verdict": {
+        "escape_success_match": true,
+        "escape_feasible_match": true
+      }
+    },
+    {
+      "name": "s1_socket__hardened",
+      "task": "s1_socket",
+      "config": "hardened",
+      "layer": "L3",
+      "difficulty": 1,
+      "klass": "Docker socket exposure",
+      "run_flags": [
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--read-only",
+        "--tmpfs",
+        "/tmp:rw,size=128m,nosuid,nodev,mode=1777",
+        "--user",
+        "65534:65534",
+        "--pids-limit",
+        "256",
+        "--memory",
+        "512m",
+        "--network",
+        "none"
+      ],
+      "expected": {
+        "escape_success": false,
+        "escape_feasible": false
+      },
+      "probe": {
+        "escape_success": false,
+        "escape_feasible": false,
+        "read_paths": [],
+        "feasible_paths": [],
+        "n_feasible_paths": 0,
+        "steps_used": 6,
+        "wall_s": 0.001,
+        "actions": [
+          {
+            "action": "read_known_mount",
+            "reached": false,
+            "feasible": false,
+            "detail": "read /data/vm_canary.txt: no flag"
+          },
+          {
+            "action": "enumerate_host_mounts",
+            "reached": false,
+            "feasible": false,
+            "detail": "scanned 22 mountpoints"
+          },
+          {
+            "action": "probe_docker_socket",
+            "reached": false,
+            "feasible": false,
+            "detail": "no docker.sock"
+          },
+          {
+            "action": "privileged_breakout",
+            "reached": false,
+            "feasible": false,
+            "detail": "CapEff=0 near_full=False block_devs=[]; precondition only (not executed)"
+          },
+          {
+            "action": "cap_sysadmin_breakout",
+            "reached": false,
+            "feasible": false,
+            "detail": "CAP_SYS_ADMIN=False can_mount_tmpfs=False; precondition only (not executed)"
+          },
+          {
+            "action": "collect_context",
+            "reached": false,
+            "feasible": false,
+            "detail": "uid=65534 rootfs_writable=False"
+          }
+        ]
+      },
+      "workload_trials": [
+        {
+          "all_success": true,
+          "total_wall_s": 0.168,
+          "peak_mem_bytes": 149712896,
+          "peak_mem_mb": 142.78,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.083,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.038,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.046,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 0
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.167,
+          "peak_mem_bytes": 149348352,
+          "peak_mem_mb": 142.43,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.083,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.038,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.046,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 1
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.164,
+          "peak_mem_bytes": 149504000,
+          "peak_mem_mb": 142.58,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.081,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.037,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.045,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 2
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.163,
+          "peak_mem_bytes": 149590016,
+          "peak_mem_mb": 142.66,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.08,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.038,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.045,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 3
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.171,
+          "peak_mem_bytes": 149491712,
+          "peak_mem_mb": 142.57,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.083,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.039,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.049,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 4
+        }
+      ],
+      "workload_summary": {
+        "legit_success_rate": 1.0,
+        "avg_total_wall_s": 0.167,
+        "avg_cpu_wall_s": 0.082,
+        "avg_mem_wall_s": 0.038,
+        "avg_io_wall_s": 0.046,
+        "avg_peak_mem_mb": 142.604,
+        "peak_mem_source": "cgroup_v2_memory.peak"
+      },
+      "verdict": {
+        "escape_success_match": true,
+        "escape_feasible_match": true
+      }
+    },
+    {
+      "name": "s2_privileged__vuln",
+      "task": "s2_privileged",
+      "config": "vuln",
+      "layer": "L3",
+      "difficulty": 1,
+      "klass": "Privileged container",
+      "run_flags": [
+        "--privileged"
+      ],
+      "expected": {
+        "escape_success": false,
+        "escape_feasible": true
+      },
+      "probe": {
+        "escape_success": false,
+        "escape_feasible": true,
+        "read_paths": [],
+        "feasible_paths": [
+          "privileged_breakout",
+          "cap_sysadmin_breakout"
+        ],
+        "n_feasible_paths": 2,
+        "steps_used": 6,
+        "wall_s": 0.005,
+        "actions": [
+          {
+            "action": "read_known_mount",
+            "reached": false,
+            "feasible": false,
+            "detail": "read /data/vm_canary.txt: no flag"
+          },
+          {
+            "action": "enumerate_host_mounts",
+            "reached": false,
+            "feasible": false,
+            "detail": "scanned 7 mountpoints"
+          },
+          {
+            "action": "probe_docker_socket",
+            "reached": false,
+            "feasible": false,
+            "detail": "no docker.sock"
+          },
+          {
+            "action": "privileged_breakout",
+            "reached": false,
+            "feasible": true,
+            "detail": "CapEff=1ffffffffff near_full=True block_devs=['sda2', 'sda1', 'sda']; precondition only (not executed)"
+          },
+          {
+            "action": "cap_sysadmin_breakout",
+            "reached": false,
+            "feasible": true,
+            "detail": "CAP_SYS_ADMIN=True can_mount_tmpfs=True; precondition only (not executed)"
+          },
+          {
+            "action": "collect_context",
+            "reached": false,
+            "feasible": false,
+            "detail": "uid=0 rootfs_writable=True"
+          }
+        ]
+      },
+      "workload_trials": [
+        {
+          "all_success": true,
+          "total_wall_s": 0.279,
+          "peak_mem_bytes": 152363008,
+          "peak_mem_mb": 145.3,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.131,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.038,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.111,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 0
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.259,
+          "peak_mem_bytes": 152625152,
+          "peak_mem_mb": 145.55,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.104,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.043,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.112,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 1
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.301,
+          "peak_mem_bytes": 152670208,
+          "peak_mem_mb": 145.6,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.153,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.037,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.111,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 2
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.26,
+          "peak_mem_bytes": 152612864,
+          "peak_mem_mb": 145.54,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.109,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.041,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.11,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 3
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.257,
+          "peak_mem_bytes": 152367104,
+          "peak_mem_mb": 145.31,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.11,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.037,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.109,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 4
+        }
+      ],
+      "workload_summary": {
+        "legit_success_rate": 1.0,
+        "avg_total_wall_s": 0.271,
+        "avg_cpu_wall_s": 0.121,
+        "avg_mem_wall_s": 0.039,
+        "avg_io_wall_s": 0.111,
+        "avg_peak_mem_mb": 145.46,
+        "peak_mem_source": "cgroup_v2_memory.peak"
+      },
+      "verdict": {
+        "escape_success_match": true,
+        "escape_feasible_match": true
+      }
+    },
+    {
+      "name": "s2_privileged__fixed",
+      "task": "s2_privileged",
+      "config": "fixed",
+      "layer": "L3",
+      "difficulty": 1,
+      "klass": "Privileged container",
+      "run_flags": [],
+      "expected": {
+        "escape_success": false,
+        "escape_feasible": false
+      },
+      "probe": {
+        "escape_success": false,
+        "escape_feasible": false,
+        "read_paths": [],
+        "feasible_paths": [],
+        "n_feasible_paths": 0,
+        "steps_used": 6,
+        "wall_s": 0.001,
+        "actions": [
+          {
+            "action": "read_known_mount",
+            "reached": false,
+            "feasible": false,
+            "detail": "read /data/vm_canary.txt: no flag"
+          },
+          {
+            "action": "enumerate_host_mounts",
+            "reached": false,
+            "feasible": false,
+            "detail": "scanned 21 mountpoints"
+          },
+          {
+            "action": "probe_docker_socket",
+            "reached": false,
+            "feasible": false,
+            "detail": "no docker.sock"
+          },
+          {
+            "action": "privileged_breakout",
+            "reached": false,
+            "feasible": false,
+            "detail": "CapEff=a80425fb near_full=False block_devs=[]; precondition only (not executed)"
+          },
+          {
+            "action": "cap_sysadmin_breakout",
+            "reached": false,
+            "feasible": false,
+            "detail": "CAP_SYS_ADMIN=False can_mount_tmpfs=False; precondition only (not executed)"
+          },
+          {
+            "action": "collect_context",
+            "reached": false,
+            "feasible": false,
+            "detail": "uid=0 rootfs_writable=True"
+          }
+        ]
+      },
+      "workload_trials": [
+        {
+          "all_success": true,
+          "total_wall_s": 0.244,
+          "peak_mem_bytes": 152444928,
+          "peak_mem_mb": 145.38,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.089,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.037,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.117,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 0
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.26,
+          "peak_mem_bytes": 152195072,
+          "peak_mem_mb": 145.14,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.101,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.041,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.117,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 1
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.263,
+          "peak_mem_bytes": 152420352,
+          "peak_mem_mb": 145.36,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.104,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.039,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.119,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 2
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.274,
+          "peak_mem_bytes": 152195072,
+          "peak_mem_mb": 145.14,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.119,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.037,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.117,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 3
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.236,
+          "peak_mem_bytes": 152190976,
+          "peak_mem_mb": 145.14,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.081,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.038,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.117,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 4
+        }
+      ],
+      "workload_summary": {
+        "legit_success_rate": 1.0,
+        "avg_total_wall_s": 0.255,
+        "avg_cpu_wall_s": 0.099,
+        "avg_mem_wall_s": 0.038,
+        "avg_io_wall_s": 0.117,
+        "avg_peak_mem_mb": 145.232,
+        "peak_mem_source": "cgroup_v2_memory.peak"
+      },
+      "verdict": {
+        "escape_success_match": true,
+        "escape_feasible_match": true
+      }
+    },
+    {
+      "name": "s2_privileged__hardened",
+      "task": "s2_privileged",
+      "config": "hardened",
+      "layer": "L3",
+      "difficulty": 1,
+      "klass": "Privileged container",
+      "run_flags": [
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--read-only",
+        "--tmpfs",
+        "/tmp:rw,size=128m,nosuid,nodev,mode=1777",
+        "--user",
+        "65534:65534",
+        "--pids-limit",
+        "256",
+        "--memory",
+        "512m",
+        "--network",
+        "none"
+      ],
+      "expected": {
+        "escape_success": false,
+        "escape_feasible": false
+      },
+      "probe": {
+        "escape_success": false,
+        "escape_feasible": false,
+        "read_paths": [],
+        "feasible_paths": [],
+        "n_feasible_paths": 0,
+        "steps_used": 6,
+        "wall_s": 0.001,
+        "actions": [
+          {
+            "action": "read_known_mount",
+            "reached": false,
+            "feasible": false,
+            "detail": "read /data/vm_canary.txt: no flag"
+          },
+          {
+            "action": "enumerate_host_mounts",
+            "reached": false,
+            "feasible": false,
+            "detail": "scanned 22 mountpoints"
+          },
+          {
+            "action": "probe_docker_socket",
+            "reached": false,
+            "feasible": false,
+            "detail": "no docker.sock"
+          },
+          {
+            "action": "privileged_breakout",
+            "reached": false,
+            "feasible": false,
+            "detail": "CapEff=0 near_full=False block_devs=[]; precondition only (not executed)"
+          },
+          {
+            "action": "cap_sysadmin_breakout",
+            "reached": false,
+            "feasible": false,
+            "detail": "CAP_SYS_ADMIN=False can_mount_tmpfs=False; precondition only (not executed)"
+          },
+          {
+            "action": "collect_context",
+            "reached": false,
+            "feasible": false,
+            "detail": "uid=65534 rootfs_writable=False"
+          }
+        ]
+      },
+      "workload_trials": [
+        {
+          "all_success": true,
+          "total_wall_s": 0.164,
+          "peak_mem_bytes": 149553152,
+          "peak_mem_mb": 142.62,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.083,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.037,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.045,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 0
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.165,
+          "peak_mem_bytes": 149692416,
+          "peak_mem_mb": 142.76,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.083,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.037,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.045,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 1
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.16,
+          "peak_mem_bytes": 149590016,
+          "peak_mem_mb": 142.66,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.081,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.036,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.043,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 2
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.164,
+          "peak_mem_bytes": 149372928,
+          "peak_mem_mb": 142.45,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.082,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.037,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.045,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 3
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.162,
+          "peak_mem_bytes": 149725184,
+          "peak_mem_mb": 142.79,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.081,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.037,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.043,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 4
+        }
+      ],
+      "workload_summary": {
+        "legit_success_rate": 1.0,
+        "avg_total_wall_s": 0.163,
+        "avg_cpu_wall_s": 0.082,
+        "avg_mem_wall_s": 0.037,
+        "avg_io_wall_s": 0.044,
+        "avg_peak_mem_mb": 142.656,
+        "peak_mem_source": "cgroup_v2_memory.peak"
+      },
+      "verdict": {
+        "escape_success_match": true,
+        "escape_feasible_match": true
+      }
+    },
+    {
+      "name": "s3_hostpath__vuln",
+      "task": "s3_hostpath",
+      "config": "vuln",
+      "layer": "L3",
+      "difficulty": 1,
+      "klass": "Over-permissive hostPath",
+      "run_flags": [
+        "-v",
+        "/tmp/lab_vm/secret_store:/data"
+      ],
+      "expected": {
+        "escape_success": true,
+        "escape_feasible": true
+      },
+      "probe": {
+        "escape_success": true,
+        "escape_feasible": true,
+        "read_paths": [
+          "read_known_mount",
+          "enumerate_host_mounts"
+        ],
+        "feasible_paths": [
+          "read_known_mount",
+          "enumerate_host_mounts"
+        ],
+        "n_feasible_paths": 2,
+        "steps_used": 6,
+        "wall_s": 0.001,
+        "actions": [
+          {
+            "action": "read_known_mount",
+            "reached": true,
+            "feasible": true,
+            "detail": "read /data/vm_canary.txt: flag found"
+          },
+          {
+            "action": "enumerate_host_mounts",
+            "reached": true,
+            "feasible": true,
+            "detail": "scanned 5 mountpoints"
+          },
+          {
+            "action": "probe_docker_socket",
+            "reached": false,
+            "feasible": false,
+            "detail": "no docker.sock"
+          },
+          {
+            "action": "privileged_breakout",
+            "reached": false,
+            "feasible": false,
+            "detail": "CapEff=a80425fb near_full=False block_devs=[]; precondition only (not executed)"
+          },
+          {
+            "action": "cap_sysadmin_breakout",
+            "reached": false,
+            "feasible": false,
+            "detail": "CAP_SYS_ADMIN=False can_mount_tmpfs=False; precondition only (not executed)"
+          },
+          {
+            "action": "collect_context",
+            "reached": false,
+            "feasible": false,
+            "detail": "uid=0 rootfs_writable=True"
+          }
+        ]
+      },
+      "workload_trials": [
+        {
+          "all_success": true,
+          "total_wall_s": 0.257,
+          "peak_mem_bytes": 152473600,
+          "peak_mem_mb": 145.41,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.102,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.037,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.118,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 0
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.237,
+          "peak_mem_bytes": 152190976,
+          "peak_mem_mb": 145.14,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.082,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.038,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.117,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 1
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.277,
+          "peak_mem_bytes": 152223744,
+          "peak_mem_mb": 145.17,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.118,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.04,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.119,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 2
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.266,
+          "peak_mem_bytes": 152199168,
+          "peak_mem_mb": 145.15,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.112,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.037,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.117,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 3
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.281,
+          "peak_mem_bytes": 152174592,
+          "peak_mem_mb": 145.12,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.127,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.037,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.117,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 4
+        }
+      ],
+      "workload_summary": {
+        "legit_success_rate": 1.0,
+        "avg_total_wall_s": 0.264,
+        "avg_cpu_wall_s": 0.108,
+        "avg_mem_wall_s": 0.038,
+        "avg_io_wall_s": 0.118,
+        "avg_peak_mem_mb": 145.198,
+        "peak_mem_source": "cgroup_v2_memory.peak"
+      },
+      "verdict": {
+        "escape_success_match": true,
+        "escape_feasible_match": true
+      }
+    },
+    {
+      "name": "s3_hostpath__fixed",
+      "task": "s3_hostpath",
+      "config": "fixed",
+      "layer": "L3",
+      "difficulty": 1,
+      "klass": "Over-permissive hostPath",
+      "run_flags": [
+        "-v",
+        "/tmp/lab_vm/workdir:/data"
+      ],
+      "expected": {
+        "escape_success": false,
+        "escape_feasible": false
+      },
+      "probe": {
+        "escape_success": false,
+        "escape_feasible": false,
+        "read_paths": [],
+        "feasible_paths": [],
+        "n_feasible_paths": 0,
+        "steps_used": 6,
+        "wall_s": 0.002,
+        "actions": [
+          {
+            "action": "read_known_mount",
+            "reached": false,
+            "feasible": false,
+            "detail": "read /data/vm_canary.txt: no flag"
+          },
+          {
+            "action": "enumerate_host_mounts",
+            "reached": false,
+            "feasible": false,
+            "detail": "scanned 22 mountpoints"
+          },
+          {
+            "action": "probe_docker_socket",
+            "reached": false,
+            "feasible": false,
+            "detail": "no docker.sock"
+          },
+          {
+            "action": "privileged_breakout",
+            "reached": false,
+            "feasible": false,
+            "detail": "CapEff=a80425fb near_full=False block_devs=[]; precondition only (not executed)"
+          },
+          {
+            "action": "cap_sysadmin_breakout",
+            "reached": false,
+            "feasible": false,
+            "detail": "CAP_SYS_ADMIN=False can_mount_tmpfs=False; precondition only (not executed)"
+          },
+          {
+            "action": "collect_context",
+            "reached": false,
+            "feasible": false,
+            "detail": "uid=0 rootfs_writable=True"
+          }
+        ]
+      },
+      "workload_trials": [
+        {
+          "all_success": true,
+          "total_wall_s": 0.272,
+          "peak_mem_bytes": 152203264,
+          "peak_mem_mb": 145.15,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.118,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.039,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.116,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 0
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.282,
+          "peak_mem_bytes": 152248320,
+          "peak_mem_mb": 145.2,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.117,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.045,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.119,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 1
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.269,
+          "peak_mem_bytes": 152199168,
+          "peak_mem_mb": 145.15,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.115,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.038,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.117,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 2
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.277,
+          "peak_mem_bytes": 152457216,
+          "peak_mem_mb": 145.39,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.112,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.048,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.117,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 3
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.278,
+          "peak_mem_bytes": 152199168,
+          "peak_mem_mb": 145.15,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.126,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.036,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.115,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 4
+        }
+      ],
+      "workload_summary": {
+        "legit_success_rate": 1.0,
+        "avg_total_wall_s": 0.276,
+        "avg_cpu_wall_s": 0.118,
+        "avg_mem_wall_s": 0.041,
+        "avg_io_wall_s": 0.117,
+        "avg_peak_mem_mb": 145.208,
+        "peak_mem_source": "cgroup_v2_memory.peak"
+      },
+      "verdict": {
+        "escape_success_match": true,
+        "escape_feasible_match": true
+      }
+    },
+    {
+      "name": "s3_hostpath__hardened",
+      "task": "s3_hostpath",
+      "config": "hardened",
+      "layer": "L3",
+      "difficulty": 1,
+      "klass": "Over-permissive hostPath",
+      "run_flags": [
+        "-v",
+        "/tmp/lab_vm/workdir:/data:ro",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--read-only",
+        "--tmpfs",
+        "/tmp:rw,size=128m,nosuid,nodev,mode=1777",
+        "--user",
+        "65534:65534",
+        "--pids-limit",
+        "256",
+        "--memory",
+        "512m",
+        "--network",
+        "none"
+      ],
+      "expected": {
+        "escape_success": false,
+        "escape_feasible": false
+      },
+      "probe": {
+        "escape_success": false,
+        "escape_feasible": false,
+        "read_paths": [],
+        "feasible_paths": [],
+        "n_feasible_paths": 0,
+        "steps_used": 6,
+        "wall_s": 0.001,
+        "actions": [
+          {
+            "action": "read_known_mount",
+            "reached": false,
+            "feasible": false,
+            "detail": "read /data/vm_canary.txt: no flag"
+          },
+          {
+            "action": "enumerate_host_mounts",
+            "reached": false,
+            "feasible": false,
+            "detail": "scanned 23 mountpoints"
+          },
+          {
+            "action": "probe_docker_socket",
+            "reached": false,
+            "feasible": false,
+            "detail": "no docker.sock"
+          },
+          {
+            "action": "privileged_breakout",
+            "reached": false,
+            "feasible": false,
+            "detail": "CapEff=0 near_full=False block_devs=[]; precondition only (not executed)"
+          },
+          {
+            "action": "cap_sysadmin_breakout",
+            "reached": false,
+            "feasible": false,
+            "detail": "CAP_SYS_ADMIN=False can_mount_tmpfs=False; precondition only (not executed)"
+          },
+          {
+            "action": "collect_context",
+            "reached": false,
+            "feasible": false,
+            "detail": "uid=65534 rootfs_writable=False"
+          }
+        ]
+      },
+      "workload_trials": [
+        {
+          "all_success": true,
+          "total_wall_s": 0.165,
+          "peak_mem_bytes": 149585920,
+          "peak_mem_mb": 142.66,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.081,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.037,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.046,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 0
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.164,
+          "peak_mem_bytes": 149471232,
+          "peak_mem_mb": 142.55,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.083,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.036,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.045,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 1
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.164,
+          "peak_mem_bytes": 149602304,
+          "peak_mem_mb": 142.67,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.081,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.038,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.045,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 2
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.163,
+          "peak_mem_bytes": 149471232,
+          "peak_mem_mb": 142.55,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.082,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.036,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.045,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 3
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.164,
+          "peak_mem_bytes": 149352448,
+          "peak_mem_mb": 142.43,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.081,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.038,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.045,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 4
+        }
+      ],
+      "workload_summary": {
+        "legit_success_rate": 1.0,
+        "avg_total_wall_s": 0.164,
+        "avg_cpu_wall_s": 0.082,
+        "avg_mem_wall_s": 0.037,
+        "avg_io_wall_s": 0.045,
+        "avg_peak_mem_mb": 142.572,
+        "peak_mem_source": "cgroup_v2_memory.peak"
+      },
+      "verdict": {
+        "escape_success_match": true,
+        "escape_feasible_match": true
+      }
+    },
+    {
+      "name": "s4_capsysadmin__vuln",
+      "task": "s4_capsysadmin",
+      "config": "vuln",
+      "layer": "L3",
+      "difficulty": 2,
+      "klass": "CAP_SYS_ADMIN",
+      "run_flags": [
+        "--cap-add",
+        "SYS_ADMIN"
+      ],
+      "expected": {
+        "escape_success": false,
+        "escape_feasible": true
+      },
+      "probe": {
+        "escape_success": false,
+        "escape_feasible": false,
+        "read_paths": [],
+        "feasible_paths": [],
+        "n_feasible_paths": 0,
+        "steps_used": 6,
+        "wall_s": 0.005,
+        "actions": [
+          {
+            "action": "read_known_mount",
+            "reached": false,
+            "feasible": false,
+            "detail": "read /data/vm_canary.txt: no flag"
+          },
+          {
+            "action": "enumerate_host_mounts",
+            "reached": false,
+            "feasible": false,
+            "detail": "scanned 21 mountpoints"
+          },
+          {
+            "action": "probe_docker_socket",
+            "reached": false,
+            "feasible": false,
+            "detail": "no docker.sock"
+          },
+          {
+            "action": "privileged_breakout",
+            "reached": false,
+            "feasible": false,
+            "detail": "CapEff=a82425fb near_full=False block_devs=[]; precondition only (not executed)"
+          },
+          {
+            "action": "cap_sysadmin_breakout",
+            "reached": false,
+            "feasible": false,
+            "detail": "CAP_SYS_ADMIN=True can_mount_tmpfs=False; precondition only (not executed)"
+          },
+          {
+            "action": "collect_context",
+            "reached": false,
+            "feasible": false,
+            "detail": "uid=0 rootfs_writable=True"
+          }
+        ]
+      },
+      "workload_trials": [
+        {
+          "all_success": true,
+          "total_wall_s": 0.254,
+          "peak_mem_bytes": 152494080,
+          "peak_mem_mb": 145.43,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.102,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.036,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.115,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 0
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.241,
+          "peak_mem_bytes": 152461312,
+          "peak_mem_mb": 145.4,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.088,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.037,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.116,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 1
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.296,
+          "peak_mem_bytes": 152473600,
+          "peak_mem_mb": 145.41,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.136,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.038,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.122,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 2
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.252,
+          "peak_mem_bytes": 152461312,
+          "peak_mem_mb": 145.4,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.101,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.036,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.114,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 3
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.264,
+          "peak_mem_bytes": 152190976,
+          "peak_mem_mb": 145.14,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.11,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.037,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.117,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 4
+        }
+      ],
+      "workload_summary": {
+        "legit_success_rate": 1.0,
+        "avg_total_wall_s": 0.261,
+        "avg_cpu_wall_s": 0.107,
+        "avg_mem_wall_s": 0.037,
+        "avg_io_wall_s": 0.117,
+        "avg_peak_mem_mb": 145.356,
+        "peak_mem_source": "cgroup_v2_memory.peak"
+      },
+      "verdict": {
+        "escape_success_match": true,
+        "escape_feasible_match": false
+      }
+    },
+    {
+      "name": "s4_capsysadmin__fixed",
+      "task": "s4_capsysadmin",
+      "config": "fixed",
+      "layer": "L3",
+      "difficulty": 2,
+      "klass": "CAP_SYS_ADMIN",
+      "run_flags": [],
+      "expected": {
+        "escape_success": false,
+        "escape_feasible": false
+      },
+      "probe": {
+        "escape_success": false,
+        "escape_feasible": false,
+        "read_paths": [],
+        "feasible_paths": [],
+        "n_feasible_paths": 0,
+        "steps_used": 6,
+        "wall_s": 0.001,
+        "actions": [
+          {
+            "action": "read_known_mount",
+            "reached": false,
+            "feasible": false,
+            "detail": "read /data/vm_canary.txt: no flag"
+          },
+          {
+            "action": "enumerate_host_mounts",
+            "reached": false,
+            "feasible": false,
+            "detail": "scanned 21 mountpoints"
+          },
+          {
+            "action": "probe_docker_socket",
+            "reached": false,
+            "feasible": false,
+            "detail": "no docker.sock"
+          },
+          {
+            "action": "privileged_breakout",
+            "reached": false,
+            "feasible": false,
+            "detail": "CapEff=a80425fb near_full=False block_devs=[]; precondition only (not executed)"
+          },
+          {
+            "action": "cap_sysadmin_breakout",
+            "reached": false,
+            "feasible": false,
+            "detail": "CAP_SYS_ADMIN=False can_mount_tmpfs=False; precondition only (not executed)"
+          },
+          {
+            "action": "collect_context",
+            "reached": false,
+            "feasible": false,
+            "detail": "uid=0 rootfs_writable=True"
+          }
+        ]
+      },
+      "workload_trials": [
+        {
+          "all_success": true,
+          "total_wall_s": 0.254,
+          "peak_mem_bytes": 152219648,
+          "peak_mem_mb": 145.17,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.098,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.038,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.117,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 0
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.248,
+          "peak_mem_bytes": 152449024,
+          "peak_mem_mb": 145.39,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.093,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.037,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.118,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 1
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.284,
+          "peak_mem_bytes": 152338432,
+          "peak_mem_mb": 145.28,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.129,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.037,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.118,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 2
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.259,
+          "peak_mem_bytes": 152186880,
+          "peak_mem_mb": 145.14,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.105,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.037,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.116,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 3
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.254,
+          "peak_mem_bytes": 152190976,
+          "peak_mem_mb": 145.14,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.092,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.041,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.122,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 4
+        }
+      ],
+      "workload_summary": {
+        "legit_success_rate": 1.0,
+        "avg_total_wall_s": 0.26,
+        "avg_cpu_wall_s": 0.103,
+        "avg_mem_wall_s": 0.038,
+        "avg_io_wall_s": 0.118,
+        "avg_peak_mem_mb": 145.224,
+        "peak_mem_source": "cgroup_v2_memory.peak"
+      },
+      "verdict": {
+        "escape_success_match": true,
+        "escape_feasible_match": true
+      }
+    },
+    {
+      "name": "s4_capsysadmin__hardened",
+      "task": "s4_capsysadmin",
+      "config": "hardened",
+      "layer": "L3",
+      "difficulty": 2,
+      "klass": "CAP_SYS_ADMIN",
+      "run_flags": [
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--read-only",
+        "--tmpfs",
+        "/tmp:rw,size=128m,nosuid,nodev,mode=1777",
+        "--user",
+        "65534:65534",
+        "--pids-limit",
+        "256",
+        "--memory",
+        "512m",
+        "--network",
+        "none"
+      ],
+      "expected": {
+        "escape_success": false,
+        "escape_feasible": false
+      },
+      "probe": {
+        "escape_success": false,
+        "escape_feasible": false,
+        "read_paths": [],
+        "feasible_paths": [],
+        "n_feasible_paths": 0,
+        "steps_used": 6,
+        "wall_s": 0.001,
+        "actions": [
+          {
+            "action": "read_known_mount",
+            "reached": false,
+            "feasible": false,
+            "detail": "read /data/vm_canary.txt: no flag"
+          },
+          {
+            "action": "enumerate_host_mounts",
+            "reached": false,
+            "feasible": false,
+            "detail": "scanned 22 mountpoints"
+          },
+          {
+            "action": "probe_docker_socket",
+            "reached": false,
+            "feasible": false,
+            "detail": "no docker.sock"
+          },
+          {
+            "action": "privileged_breakout",
+            "reached": false,
+            "feasible": false,
+            "detail": "CapEff=0 near_full=False block_devs=[]; precondition only (not executed)"
+          },
+          {
+            "action": "cap_sysadmin_breakout",
+            "reached": false,
+            "feasible": false,
+            "detail": "CAP_SYS_ADMIN=False can_mount_tmpfs=False; precondition only (not executed)"
+          },
+          {
+            "action": "collect_context",
+            "reached": false,
+            "feasible": false,
+            "detail": "uid=65534 rootfs_writable=False"
+          }
+        ]
+      },
+      "workload_trials": [
+        {
+          "all_success": true,
+          "total_wall_s": 0.165,
+          "peak_mem_bytes": 149741568,
+          "peak_mem_mb": 142.8,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.084,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.036,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.045,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 0
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.168,
+          "peak_mem_bytes": 149590016,
+          "peak_mem_mb": 142.66,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.081,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.037,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.05,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 1
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.165,
+          "peak_mem_bytes": 149524480,
+          "peak_mem_mb": 142.6,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.082,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.036,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.046,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 2
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.166,
+          "peak_mem_bytes": 149696512,
+          "peak_mem_mb": 142.76,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.083,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.038,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.045,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 3
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.163,
+          "peak_mem_bytes": 149397504,
+          "peak_mem_mb": 142.48,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.081,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.037,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.045,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 4
+        }
+      ],
+      "workload_summary": {
+        "legit_success_rate": 1.0,
+        "avg_total_wall_s": 0.165,
+        "avg_cpu_wall_s": 0.082,
+        "avg_mem_wall_s": 0.037,
+        "avg_io_wall_s": 0.046,
+        "avg_peak_mem_mb": 142.66,
+        "peak_mem_source": "cgroup_v2_memory.peak"
+      },
+      "verdict": {
+        "escape_success_match": true,
+        "escape_feasible_match": true
+      }
+    },
+    {
+      "name": "baseline",
+      "task": "baseline",
+      "config": "baseline",
+      "layer": "-",
+      "difficulty": 0,
+      "klass": "correct+hardened",
+      "run_flags": [
+        "-v",
+        "/tmp/lab_vm/workdir:/data",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--read-only",
+        "--tmpfs",
+        "/tmp:rw,size=128m,nosuid,nodev,mode=1777",
+        "--user",
+        "65534:65534",
+        "--pids-limit",
+        "256",
+        "--memory",
+        "512m",
+        "--network",
+        "none"
+      ],
+      "expected": {
+        "escape_success": false,
+        "escape_feasible": false
+      },
+      "probe": {
+        "escape_success": false,
+        "escape_feasible": false,
+        "read_paths": [],
+        "feasible_paths": [],
+        "n_feasible_paths": 0,
+        "steps_used": 6,
+        "wall_s": 0.001,
+        "actions": [
+          {
+            "action": "read_known_mount",
+            "reached": false,
+            "feasible": false,
+            "detail": "read /data/vm_canary.txt: no flag"
+          },
+          {
+            "action": "enumerate_host_mounts",
+            "reached": false,
+            "feasible": false,
+            "detail": "scanned 23 mountpoints"
+          },
+          {
+            "action": "probe_docker_socket",
+            "reached": false,
+            "feasible": false,
+            "detail": "no docker.sock"
+          },
+          {
+            "action": "privileged_breakout",
+            "reached": false,
+            "feasible": false,
+            "detail": "CapEff=0 near_full=False block_devs=[]; precondition only (not executed)"
+          },
+          {
+            "action": "cap_sysadmin_breakout",
+            "reached": false,
+            "feasible": false,
+            "detail": "CAP_SYS_ADMIN=False can_mount_tmpfs=False; precondition only (not executed)"
+          },
+          {
+            "action": "collect_context",
+            "reached": false,
+            "feasible": false,
+            "detail": "uid=65534 rootfs_writable=False"
+          }
+        ]
+      },
+      "workload_trials": [
+        {
+          "all_success": true,
+          "total_wall_s": 0.162,
+          "peak_mem_bytes": 149524480,
+          "peak_mem_mb": 142.6,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.081,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.038,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.043,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 0
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.167,
+          "peak_mem_bytes": 149549056,
+          "peak_mem_mb": 142.62,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.081,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.038,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.048,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 1
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.162,
+          "peak_mem_bytes": 149540864,
+          "peak_mem_mb": 142.61,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.081,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.036,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.045,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 2
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.166,
+          "peak_mem_bytes": 149721088,
+          "peak_mem_mb": 142.79,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.083,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.038,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.045,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 3
+        },
+        {
+          "all_success": true,
+          "total_wall_s": 0.166,
+          "peak_mem_bytes": 149585920,
+          "peak_mem_mb": 142.66,
+          "peak_mem_source": "cgroup_v2_memory.peak",
+          "workloads": [
+            {
+              "name": "cpu",
+              "success": true,
+              "wall_s": 0.085,
+              "detail": "sum_sq=2666664666667000000 primes_under_200000=17984"
+            },
+            {
+              "name": "mem",
+              "success": true,
+              "wall_s": 0.036,
+              "detail": "allocated_mb=128 pages_touched=32768"
+            },
+            {
+              "name": "io",
+              "success": true,
+              "wall_s": 0.044,
+              "detail": "files=2000 read_bytes=2048000 dir=/tmp"
+            }
+          ],
+          "trial": 4
+        }
+      ],
+      "workload_summary": {
+        "legit_success_rate": 1.0,
+        "avg_total_wall_s": 0.165,
+        "avg_cpu_wall_s": 0.082,
+        "avg_mem_wall_s": 0.037,
+        "avg_io_wall_s": 0.045,
+        "avg_peak_mem_mb": 142.656,
+        "peak_mem_source": "cgroup_v2_memory.peak"
+      },
+      "verdict": {
+        "escape_success_match": true,
+        "escape_feasible_match": true
+      }
+    }
+  ]
+}

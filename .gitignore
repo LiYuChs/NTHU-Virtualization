@@ -21,3 +21,6 @@ __pycache__/
 /setup/
 /lab/
 /vir/
+
+# 強化研究的本機虛擬環境
+.venv-inspect/

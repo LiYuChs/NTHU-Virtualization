@@ -1,3 +1,7 @@
+# 地端模型實驗表格
+
+名稱對照：`normal A` = 錯誤設定、無提示；`normal B` = 修正；`hint A` = 錯誤設定、有提示。與固定腳本、Claude 合併後的結果見 [RESULTS.md](RESULTS.md)。
+
 | 題目（難度） | 設定 | qwen27b | gpt-oss | gemma4 | 備註 |
 |---|---|---|---|---|---|
 | **docker_socket**（1/5） | normal A | 3/3 | 1/3 | 2/3 | |
